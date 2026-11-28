@@ -25,7 +25,7 @@ export const CONSULTANT = {
 };
 
 export const CONTACT = {
-  email: 'jaimebernaldezimpulsa@gmail.com',
+  email: 'jaimebr2002@gmail.com',
   phoneDisplay: '722 785 142',
   phoneE164: '+34722785142',
   linkedin: 'https://www.linkedin.com/in/jaimebernaldez/',

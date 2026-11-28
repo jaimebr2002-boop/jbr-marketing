@@ -1,4 +1,5 @@
 import React from 'react';
+import { legalIdentityComplete } from '../../config/legal';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
@@ -8,9 +9,7 @@ interface LegalPageLayoutProps {
   children: React.ReactNode;
 }
 
-// Shared shell for the legal pages. Content is explicitly a structural
-// placeholder — see the note rendered at the top of each page — never
-// presented as a finished, lawyer-reviewed text.
+// Shared shell for legal information.
 export function LegalPageLayout({ title, path, children }: LegalPageLayoutProps) {
   usePageMeta({
     title: `${title} | Jaime Bernáldez`,
@@ -28,13 +27,13 @@ export function LegalPageLayout({ title, path, children }: LegalPageLayoutProps)
         </p>
         <h1 className="font-sans font-bold text-ink text-[clamp(1.6rem,3.6vw,2.25rem)] leading-[1.15] mb-8">{title}</h1>
 
-        <div className="mb-10 rounded-lg border border-dashed border-brand-border bg-surface px-5 py-4">
-          <p className="font-sans text-[13px] text-ink-secondary leading-relaxed">
-            <strong className="text-ink">Pendiente de revisión legal.</strong> Este texto es una estructura de
-            partida, no un documento redactado o validado por un profesional del derecho. Sustitúyelo por el
-            contenido definitivo antes de considerar la web publicada de forma oficial.
-          </p>
-        </div>
+        {!legalIdentityComplete && (
+          <div className="mb-10 rounded-lg border border-dashed border-brand-border bg-surface px-5 py-4">
+            <p className="font-sans text-[13px] text-ink-secondary leading-relaxed">
+              Información provisional: identificación legal pendiente de completar.
+            </p>
+          </div>
+        )}
 
         <div className="prose-legal flex flex-col gap-6 font-sans text-[15px] text-ink-secondary leading-relaxed">
           {children}

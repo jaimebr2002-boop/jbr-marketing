@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CONTACT } from '../../config/brand';
 import { SERVICE_OPTIONS } from '../../content/formOptions';
 import { TextField, TextAreaField, SelectField, CheckboxField } from '../ui/FormField';
@@ -41,7 +42,7 @@ export function DiagnosticoForm() {
     else if (!EMAIL_RE.test(form.email)) next.email = 'Revisa el formato del email.';
     if (!form.phone.trim()) next.phone = 'Necesitamos un teléfono de contacto.';
     else if (!PHONE_RE.test(form.phone.trim())) next.phone = 'Revisa el formato del teléfono.';
-    if (!form.consent) next.consent = 'Tienes que aceptar la política de privacidad para continuar.';
+    if (!form.consent) next.consent = 'Confirma que has leído la política de privacidad para continuar.';
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -162,8 +163,9 @@ export function DiagnosticoForm() {
         onChange={(v) => set('message', v)}
         placeholder="¿Qué está pasando en tu negocio ahora mismo?"
       />
+      <p className="font-sans text-xs text-ink-secondary">Responsable: Jaime Bernáldez Reina. Finalidad: gestionar tu consulta. Base jurídica: medidas precontractuales solicitadas o interés legítimo en atender consultas profesionales. Puedes ejercer tus derechos escribiendo a {CONTACT.email}. El formulario abre tu aplicación de correo; tú decides si envías el mensaje.</p>
       <CheckboxField htmlFor="df-consent" name="consent" checked={form.consent} onChange={(v) => set('consent', v)} error={errors.consent}>
-        He leído y acepto la política de privacidad.
+        He leído la <Link to="/politica-privacidad" className="underline" target="_blank" rel="noopener noreferrer">política de privacidad</Link>.
       </CheckboxField>
 
       <button
